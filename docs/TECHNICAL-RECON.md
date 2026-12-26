@@ -1,6 +1,14 @@
 # Technical reconnaissance
 
-This phase determines what each game actually exposes to ReShade. Engine family is a useful clue, not proof of identical buffer layouts or behaviour.
+This phase determines what each game actually exposes to ReShade. Engine family is a useful clue, not proof of identical buffer layouts or behaviour. BF3 and BF4 now have independent clean-room probe plans and share only a diagnostic depth-visualization shader.
+
+## Probe files
+
+- [Shared depth diagnostic shader](../Shared/Probe/DepthProbe.fx)
+- [Battlefield 3 capture plan](../Battlefield-3/Probe/README.md)
+- [Battlefield 4 capture plan](../Battlefield-4/Probe/README.md)
+
+The diagnostic shader visualizes ReShade's currently selected linearized depth. It does not identify the correct buffer automatically, prove depth precision, reveal motion vectors, or guarantee HUD separation. The user must still inspect the Add-ons depth-buffer list and capture representative scenes.
 
 ## Validation matrix
 
@@ -8,20 +16,21 @@ This phase determines what each game actually exposes to ReShade. Engine family 
 |---|---|---|---|
 | Depth buffer | Pending | Pending | ReShade depth view; correct scene coverage |
 | Reversed-Z / depth range | Pending | Pending | Near/far and precision inspection |
-| MSAA interaction | Pending | Pending | Compare MSAA off/on and depth availability |
+| MSAA interaction | Pending | Pending | Compare AA states and depth availability |
 | HUD contamination | Pending | Pending | HUD and world separation captures |
 | Camera motion | Pending | Pending | Static scene during controlled camera movement |
-| Weapon isolation | Pending | Pending | First-person weapon coverage across lighting/materials |
+| Weapon isolation | Pending | Pending | First-person weapon coverage across animations/materials |
 | Motion vectors | Unverified | Unverified | Actual accessible velocity data, not inference |
 | Injection order | Pending | Pending | Before/after HUD and post-processing comparisons |
 | Performance | Pending | Pending | GPU and CPU frame-time measurements |
 
-## Probe reuse
+## Clean-room rules
 
-- **Battlefield 3:** begin with the Need for Speed: The Run probe as a Frostbite 2-era reference.
-- **Battlefield 4:** begin with the Need for Speed Rivals probe as a Frostbite 3 reference.
-
-Do not copy offsets, depth selection rules, projection assumptions, or shader constants blindly. Re-identify the correct buffer in each title and record the game build, display mode, resolution, AA state and ReShade version.
+- Do not reuse buffer indices, offsets, projection constants, depth ranges or shader assumptions between the games.
+- Record the game build, ReShade version, API, resolution, display mode and AA state for every capture.
+- Test indoor/outdoor scenes, near/far geometry, particles, transparency, weapon animation, vehicles and HUD.
+- Treat a depth visualization as one diagnostic signal, not as automatic validation.
+- Keep BF3 and BF4 probe settings separate even if early results look similar.
 
 ## VMB 2.0 feasibility gates
 
@@ -39,7 +48,7 @@ Initial quality targets: 8 and 16 samples only. No 32-sample mode in the initial
 
 For each game, collect:
 - ReShade version and complete add-on/shader list.
-- Game executable/build and API (DX11 where applicable).
+- Game executable/build and graphics API.
 - Resolution, fullscreen mode, AA/MSAA settings and render scale.
 - ReShade depth-buffer selection screenshot.
 - Depth view in a static scene, during camera movement, and during weapon animation.
