@@ -2,16 +2,14 @@
 
 A modular ReShade enhancement project for **Battlefield 3** and **Battlefield 4**.
 
-The project aims to give both campaigns a cohesive visual treatment while respecting their different Frostbite generations. Shared artistic goals do not mean shared assumptions about depth, motion data, injection order, or anti-aliasing behaviour.
+The project gives both campaigns a cohesive visual treatment while respecting their different Frostbite generations. The technical probes are being built cleanly for each title; no mystery offsets or borrowed buffer assumptions.
 
 ## Targets
 
-| Game | Starting probe lineage | Status |
+| Game | Engine generation | Probe status |
 |---|---|---|
-| Battlefield 3 | Need for Speed: The Run / Frostbite 2-era | Reconnaissance |
-| Battlefield 4 | Need for Speed Rivals / Frostbite 3 | Reconnaissance |
-
-Existing probes are starting points only. Each game must be validated independently before its configuration is considered supported.
+| Battlefield 3 | Frostbite 2 generation | Clean depth probe scaffold created; in-game validation pending |
+| Battlefield 4 | Frostbite 3 generation | Clean depth probe scaffold created; in-game validation pending |
 
 ## Planned features
 
@@ -35,13 +33,13 @@ Existing probes are starting points only. Each game must be validated independen
 
 ## Development status
 
-This repository currently contains project documentation and a validation plan. No game-specific shader, depth preset or VMB implementation is declared production-ready yet.
+The first clean diagnostic shader and separate BF3/BF4 capture plans are now in the repository. The depth probe is a diagnostic aid, not proof that a selected buffer is correct. No game-specific depth preset or VMB implementation is declared production-ready.
 
-See [Technical reconnaissance](docs/TECHNICAL-RECON.md), [Battlefield 3](Battlefield-3/README.md), [Battlefield 4](Battlefield-4/README.md), and [Shared effects](Shared/README.md).
+See [Technical reconnaissance](docs/TECHNICAL-RECON.md), [Battlefield 3 probe](Battlefield-3/Probe/README.md), [Battlefield 4 probe](Battlefield-4/Probe/README.md), and [Shared effects](Shared/README.md).
 
-## Requirements (planned baseline)
+## Requirements (initial target)
 
-- ReShade 6.7.3 as the initial compatibility target.
+- ReShade 6.7.3.
 - Game-specific depth-buffer verification.
 - Screenshots and buffer captures from the actual game build before tuning or publishing presets.
 
